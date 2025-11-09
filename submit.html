@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Your Response</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0a0a0a, #222);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  form {
+    background: rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+  }
+  input, textarea {
+    margin: 0.6rem 0;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    width: 100%;
+  }
+  button {
+    background: #0af;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: 0.2s;
+  }
+  button:hover { background: #09c; }
+  a {color:#0af; margin-top:1rem; text-decoration:none;}
+</style>
+</head>
+<body>
+  <h2>Tell Us About You ✨</h2>
+
+  <form id="responseForm">
+    <input type="text" name="name" id="nameField" placeholder="Your Name" readonly required>
+    <input type="text" name="color" placeholder="Your Favorite Color" required>
+    <input type="text" name="hobby" placeholder="Your Favorite Hobby" required>
+    <textarea name="about" placeholder="Say something about yourself..." required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <a href="select.html">← Back</a>
+
+  <script>
+    const SHEETDB_URL = "https://sheetdb.io/api/v1/9gbk89xckfntu"; // ✅ your URL
+
+    // Ask for name in popup
+    window.addEventListener("load", () => {
+      let userName = localStorage.getItem("userName") || prompt("👋 Hi there! What's your name?");
+      if (userName) {
+        document.getElementById("nameField").value = userName;
+        localStorage.setItem("userName", userName);
+      }
+    });
+
+    // Submit form
+    document.getElementById("responseForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      fetch(SHEETDB_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ data: [data] })
+      })
+      .then(res => res.json())
+      .then(() => {
+        alert("✅ Your response has been submitted!");
+        e.target.reset();
+      })
+      .catch(() => alert("❌ Submission failed!"));
+    });
+  </script>
+</body>
+</html>
